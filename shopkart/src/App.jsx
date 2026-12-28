@@ -4,6 +4,7 @@ import CategoryBar from './components/CategoryBar.jsx';
 import ProductCard from './components/ProductCard.jsx';
 import QuickViewModal from './components/QuickViewModal.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
+import CheckoutModal from './components/CheckoutModal.jsx';
 import { products } from './data/products.js';
 
 const KEY = 'shopkart-cart';
@@ -30,6 +31,7 @@ export default function App() {
   const [cart, setCart] = useState(loadCart);
   const [viewing, setViewing] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [checkingOut, setCheckingOut] = useState(false);
 
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch { /* storage blocked */ }
@@ -76,7 +78,9 @@ export default function App() {
         </div>
       </main>
       {viewing && <QuickViewModal product={viewing} inCart={cart[viewing.id] || 0} onAdd={add} onClose={() => setViewing(null)} />}
-      {cartOpen && <CartDrawer items={items} onChange={setQty} onClose={() => setCartOpen(false)} />}
+      {cartOpen && <CartDrawer items={items} onChange={setQty} onClose={() => setCartOpen(false)}
+        onCheckout={() => { setCartOpen(false); setCheckingOut(true); }} />}
+      {checkingOut && <CheckoutModal items={items} onPlaced={() => setCart({})} onClose={() => setCheckingOut(false)} />}
     </>
   );
 }

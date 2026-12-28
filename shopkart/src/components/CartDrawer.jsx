@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { rupees } from '../utils/format.js';
 
-export default function CartDrawer({ items, onChange, onClose }) {
+export default function CartDrawer({ items, onChange, onCheckout, onClose }) {
   const ref = useRef(null);
   useEffect(() => { if (!ref.current.open) ref.current.showModal(); }, []);
   const total = items.reduce((s, i) => s + i.price * i.qty, 0);
@@ -25,6 +25,7 @@ export default function CartDrawer({ items, onChange, onClose }) {
         <>
           <h3>Total: {rupees(total)}</h3>
           <p className="ok">You save {rupees(saved)}</p>
+          <button className="add checkout-btn" onClick={onCheckout}>Proceed to Checkout</button>
         </>
       )}
     </dialog>
